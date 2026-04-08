@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRank — Teacher Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/teacher.css">
+<script src="js/storage.js"></script>
+<script src="js/teacher.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a href="index.html" class="logo">Edu<span>Rank</span></a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('overview')">Overview</button>
+    <button class="nav-tab" onclick="showTab('questions')">Questions</button>
+  </div>
+  <a href="dashboard.html" class="back-btn">← Dashboard</a>
+</nav>
+<div class="main">
+  <!-- OVERVIEW TAB -->
+  <div id="overviewTab" class="tab-content active">
+  <div class="page-label">// Teacher View — Restricted</div>
+  <div class="page-title">📊 Class Intelligence</div>
+
+  <!-- STATS -->
+  <div class="stats-row anim" id="statsRow"></div>
+
+  <!-- AT RISK ALERTS -->
+  <div class="section-title">🚨 At-Risk Alerts</div>
+  <div class="alerts-wrap" id="alertsWrap"></div>
+
+  <!-- FULL CLASS TABLE -->
+  <div class="section-title">Full Class Overview</div>
+  <div class="table-wrap">
+    <div class="thead">
+      <div class="th">#</div>
+      <div class="th">Student</div>
+      <div class="th">Tier</div>
+      <div class="th">ELO</div>
+      <div class="th">Accuracy</div>
+      <div class="th">Streak</div>
+      <div class="th">Quizzes</div>
+      <div class="th">Prediction</div>
+    </div>
+    <div id="classTable"></div>
+  </div>
+  </div>
+</div>
+
+<!-- QUESTIONS MANAGEMENT TAB -->
+<div id="questionsTab" class="tab-content" style="display: none;">
+  <div class="page-label">// Question Bank</div>
+  <div class="page-title">📝 Manage Quiz Questions</div>
+
+  <!-- ADD QUESTION FORM -->
+  <div class="question-form">
+    <div class="form-header">
+      <h3>Add New Question</h3>
+      <button class="btn-secondary" onclick="toggleQuestionForm()">+ Add Question</button>
+    </div>
+
+    <form id="addQuestionForm" class="form-content" style="display: none;">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="questionText">Question:</label>
+          <textarea id="questionText" required placeholder="Enter your question here..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Options:</label>
+          <div class="options-container">
+            <input type="text" id="option1" placeholder="Option A" required>
+            <input type="text" id="option2" placeholder="Option B" required>
+            <input type="text" id="option3" placeholder="Option C" required>
+            <input type="text" id="option4" placeholder="Option D" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="correctAnswer">Correct Answer:</label>
+          <select id="correctAnswer" required>
+            <option value="">Select correct answer</option>
+            <option value="0">Option A</option>
+            <option value="1">Option B</option>
+            <option value="2">Option C</option>
+            <option value="3">Option D</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject:</label>
+          <select id="subject" required>
+            <option value="">Select subject</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Geography">Geography</option>
+            <option value="History">History</option>
+            <option value="English">English</option>
+            <option value="Computer Science">Computer Science</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="difficulty">Difficulty:</label>
+          <select id="difficulty" required>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="timeLimit">Time Limit (seconds):</label>
+          <input type="number" id="timeLimit" value="30" min="10" max="300" required>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Add Question</button>
+        <button type="button" class="btn-secondary" onclick="toggleQuestionForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- QUESTIONS LIST -->
+  <div class="questions-list">
+    <div class="list-header">
+      <h3>Question Bank</h3>
+      <div class="filters">
+        <select id="filterSubject">
+          <option value="">All Subjects</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Science">Science</option>
+          <option value="Geography">Geography</option>
+          <option value="History">History</option>
+          <option value="English">English</option>
+          <option value="Computer Science">Computer Science</option>
+        </select>
+        <select id="filterDifficulty">
+          <option value="">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="questionsContainer" class="questions-container">
+      <!-- Questions will be loaded here -->
+    </div>
+  </div>
+</div>
+</body>
+</html>

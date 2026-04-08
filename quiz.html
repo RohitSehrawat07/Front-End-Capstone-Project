@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRank — Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/quiz.css">
+<script src="js/storage.js"></script>
+<script src="js/elo.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a href="index.html" class="logo">Edu<span>Rank</span></a>
+  <a href="dashboard.html" class="back-btn">← Dashboard</a>
+</nav>
+
+<div class="main">
+  <!-- QUIZ START SCREEN -->
+  <div id="quizStart" class="quiz-section">
+    <div class="quiz-header">
+      <div class="quiz-icon">⚔</div>
+      <h1 class="quiz-title">Ranked Quiz Challenge</h1>
+      <p class="quiz-subtitle">Test your knowledge and climb the leaderboard!</p>
+    </div>
+
+    <div class="quiz-options">
+      <div class="option-group">
+        <label for="quizSubject">Subject:</label>
+        <select id="quizSubject">
+          <option value="">All Subjects</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Science">Science</option>
+          <option value="Geography">Geography</option>
+          <option value="History">History</option>
+          <option value="English">English</option>
+          <option value="Computer Science">Computer Science</option>
+        </select>
+      </div>
+
+      <div class="option-group">
+        <label for="quizDifficulty">Difficulty:</label>
+        <select id="quizDifficulty">
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+
+      <div class="option-group">
+        <label for="quizQuestions">Questions:</label>
+        <select id="quizQuestions">
+          <option value="5">5 Questions</option>
+          <option value="10">10 Questions</option>
+          <option value="15">15 Questions</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="startQuizBtn" class="btn-primary large">Start Quiz →</button>
+  </div>
+
+  <!-- QUIZ IN PROGRESS -->
+  <div id="quizInProgress" class="quiz-section" style="display: none;">
+    <div class="quiz-progress">
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div class="progress-text">
+        <span id="currentQuestion">1</span> of <span id="totalQuestions">5</span>
+      </div>
+      <div class="timer" id="timer">30s</div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-text" id="questionText">Loading question...</div>
+      <div class="options" id="optionsContainer">
+        <!-- Options will be loaded here -->
+      </div>
+    </div>
+
+    <div class="quiz-actions">
+      <button id="nextBtn" class="btn-primary" disabled>Next Question →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ RESULTS -->
+  <div id="quizResults" class="quiz-section" style="display: none;">
+    <div class="results-header">
+      <div class="results-icon" id="resultsIcon">🎉</div>
+      <h1 class="results-title">Quiz Complete!</h1>
+      <div class="results-score" id="resultsScore">Score: 0/0</div>
+    </div>
+
+    <div class="results-stats">
+      <div class="stat-item">
+        <div class="stat-value" id="correctAnswers">0</div>
+        <div class="stat-label">Correct</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="accuracyPercent">0%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="timeBonus">0</div>
+        <div class="stat-label">Time Bonus</div>
+      </div>
+    </div>
+
+    <div class="elo-change" id="eloChangeDisplay">
+      <div class="elo-change-text">ELO Change: <span id="eloChangeValue">+0</span></div>
+      <div class="elo-new-rating">New Rating: <span id="newEloRating">1000</span></div>
+    </div>
+
+    <div class="results-actions">
+      <button id="retakeQuizBtn" class="btn-secondary">Take Another Quiz</button>
+      <button id="backToDashboardBtn" class="btn-primary">Back to Dashboard →</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/quiz.js"></script>
+</body>
+</html>
