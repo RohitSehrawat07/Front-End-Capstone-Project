@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRank — Chess.com for Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" crossorigin href="/assets/index-B6wvvtiF.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Edu<span>Rank</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="nav-actions">
+    <button id="loginBtn" class="btn-profile" onclick="openModal()">
+      <div class="profile-avatar">
+        <span class="profile-icon">♔</span>
+        <div class="profile-glow"></div>
+      </div>
+      <span class="profile-text">Login / Join</span>
+      <div class="profile-sparkle">✨</div>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  
+  <!-- CHESS PIECE DECORATIONS -->
+  <div class="chess-piece chess-piece-1">♔</div>
+  <div class="chess-piece chess-piece-2">♕</div>
+  <div class="chess-piece chess-piece-3">♗</div>
+  <div class="chess-piece chess-piece-4">♘</div>
+  <div class="chess-piece chess-piece-5">♖</div>
+  <div class="chess-piece chess-piece-6">♙</div>
+  
+  <div class="hero-left">
+    <div class="hero-tag">IoT Academic Platform · BCA AI &amp; Data Science</div>
+    <h1 class="hero-title">
+      <span class="small">Introducing</span>
+      <span class="accent">EduRank</span>
+      Chess.com<br>for Students
+    </h1>
+    <p class="hero-sub">A <strong>competitive, gamified learning platform</strong> with live ELO rankings, daily challenges, peer vs peer matches, and an AI engine that predicts your academic trajectory.</p>
+    <div class="hero-actions">
+      <button class="btn-enter" onclick="openModal()">Enter EduRank →</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- ELO CARD WITH TREND GRAPH -->
+    <div class="elo-card">
+      <div class="elo-card-header">
+        <div class="elo-card-title">Your ELO Rating</div>
+        <div class="tier-badge">⬡ GOLD</div>
+      </div>
+      <div class="elo-number" id="heroElo">1,842</div>
+      <div class="elo-change">▲ +47 pts this week</div>
+      
+      <!-- TREND GRAPH -->
+      <div class="trend-graph">
+        <div class="trend-label">7-Day Progression</div>
+        <svg viewBox="0 0 280 80" class="trend-chart">
+          <polyline points="10,60 40,45 70,50 100,35 130,40 160,25 210,15" 
+                    fill="none" stroke="url(#gradientLine)" stroke-width="3" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="gradientLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:var(--gold);stop-opacity:1" />
+              <stop offset="100%" style="stop-color:var(--cyan);stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <!-- Data points -->
+          <circle cx="10" cy="60" r="3" fill="var(--gold)" opacity="0.6"/>
+          <circle cx="40" cy="45" r="3" fill="var(--gold)" opacity="0.7"/>
+          <circle cx="70" cy="50" r="3" fill="var(--gold)" opacity="0.8"/>
+          <circle cx="100" cy="35" r="3" fill="var(--cyan)" opacity="0.8"/>
+          <circle cx="130" cy="40" r="3" fill="var(--cyan)" opacity="0.9"/>
+          <circle cx="160" cy="25" r="3" fill="var(--cyan)" opacity="0.95"/>
+          <circle cx="210" cy="15" r="3" fill="var(--cyan)"/>
+        </svg>
+      </div>
+
+      <div class="elo-bar-wrap">
+        <div class="elo-bar-label"><span>Gold · 1800</span><span>Platinum · 2000</span></div>
+        <div class="elo-bar"><div class="elo-bar-fill"></div></div>
+      </div>
+      <div class="elo-stats">
+        <div class="elo-stat"><div class="elo-stat-val">94%</div><div class="elo-stat-key">Accuracy</div></div>
+        <div class="elo-stat"><div class="elo-stat-val">12</div><div class="elo-stat-key">Day Streak</div></div>
+        <div class="elo-stat"><div class="elo-stat-val">3rd</div><div class="elo-stat-key">Class Rank</div></div>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE DEMO CARD -->
+    <div class="performance-card">
+      <div class="perf-header">Weekly Performance</div>
+      <div class="perf-chart">
+        <div class="perf-row">
+          <span class="perf-day">Mon</span>
+          <div class="perf-bar-container">
+            <div class="perf-bar" style="width: 75%; background: rgba(245, 200, 66, 0.7);"></div>
+          </div>
+          <span class="perf-val">75%</span>
+        </div>
+        <div class="perf-row">
+          <span class="perf-day">Tue</span>
+          <div class="perf-bar-container">
+            <div class="perf-bar" style="width: 88%; background: rgba(0, 229, 255, 0.7);"></div>
+          </div>
+          <span class="perf-val">88%</span>
+        </div>
+        <div class="perf-row">
+          <span class="perf-day">Wed</span>
+          <div class="perf-bar-container">
+            <div class="perf-bar" style="width: 92%; background: rgba(0, 213, 143, 0.7);"></div>
+          </div>
+          <span class="perf-val">92%</span>
+        </div>
+        <div class="perf-row">
+          <span class="perf-day">Thu</span>
+          <div class="perf-bar-container">
+            <div class="perf-bar" style="width: 85%; background: rgba(245, 200, 66, 0.7);"></div>
+          </div>
+          <span class="perf-val">85%</span>
+        </div>
+        <div class="perf-row">
+          <span class="perf-day">Fri</span>
+          <div class="perf-bar-container">
+            <div class="perf-bar" style="width: 94%; background: rgba(0, 229, 255, 0.7);"></div>
+          </div>
+          <span class="perf-val">94%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="leaderboard-mini">
+      <div class="lb-row"><div class="lb-rank top">1</div><div class="lb-name">Priya Sharma</div><div class="lb-elo">2,104</div><div class="lb-delta">+62</div></div>
+      <div class="lb-row"><div class="lb-rank top">2</div><div class="lb-name">Rahul Verma</div><div class="lb-elo">1,988</div><div class="lb-delta">+19</div></div>
+      <div class="lb-row" style="background:rgba(245,200,66,0.04)"><div class="lb-rank" style="color:var(--gold)">3</div><div class="lb-name" style="color:var(--gold)">Aman Rawat ←</div><div class="lb-elo">1,842</div><div class="lb-delta">+47</div></div>
+      <div class="lb-row"><div class="lb-rank">4</div><div class="lb-name">Sneha Gupta</div><div class="lb-elo">1,720</div><div class="lb-delta neg">-11</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-label">// Core Features</div>
+  <h2 class="section-title">Built for <span class="dim">Competitive</span> Excellence</h2>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">♟</div><div class="feature-title">Live ELO Ranking</div><div class="feature-desc">Dynamic ratings that rise and fall with every quiz. Five tiers — Bronze to Diamond — give students a living, honest grade.</div></div>
+    <div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Daily Challenges</div><div class="feature-desc">One question every day. Correct answers boost ELO. Streak milestones unlock badges and bonuses.</div></div>
+    <div class="feature-card"><div class="feature-icon">🤖</div><div class="feature-title">AI Prediction</div><div class="feature-desc">Weighted ML model analyzes accuracy, streaks, and speed to forecast At Risk, Average, Good, or Excellent outcomes.</div></div>
+    <div class="feature-card"><div class="feature-icon">🔬</div><div class="feature-title">Match Review</div><div class="feature-desc">Post-quiz breakdowns show per-question time, class comparisons, and pinpoint academic Blunders and Great Moves.</div></div>
+    <div class="feature-card"><div class="feature-icon">⚔</div><div class="feature-title">Head-to-Head</div><div class="feature-desc">Challenge peers directly. ELO adjusts by opponent strength — fair, social, and highly motivating.</div></div>
+    <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">Teacher Dashboard</div><div class="feature-desc">Rating heatmaps and automated at-risk alerts give educators real-time intelligence to intervene early.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div>
+    <div class="footer-logo">EduRank</div>
+    <div style="font-size:0.78rem;color:var(--muted);margin-top:0.4rem;font-family:'Space Mono',monospace;">Chess.com for Students</div>
+  </div>
+  <div class="footer-meta">
+    <div>Minor Project · BCA AI &amp; Data Science · K.R Mangalam University</div>
+    <div>by <strong>Rohit Sehrawat</strong> · <strong>Aman Rawat</strong> · <strong>Dev</strong> · <strong>Vansh</strong> · <strong>Dhruv</strong></div>
+    <div>Supervised by <strong>Digvijay Singh</strong> · January 2026</div>
+  </div>
+</footer>
+
+<!-- NAME ENTRY MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-piece">♔</div>
+    <div class="modal-piece">♕</div>
+    <div class="modal-piece">♗</div>
+    <div class="modal-piece">♘</div>
+    <div class="modal-title">Enter EduRank</div>
+    <div class="modal-sub">Type your name to enter the platform. Your ELO, streak, and rank will load automatically.</div>
+    <input class="modal-input" id="nameInput" type="text" placeholder="Your name (e.g. Aman)" maxlength="30" onkeydown="if(event.key==='Enter') enterPlatform()">
+    <button class="modal-btn" onclick="enterPlatform()">Enter Platform →</button>
+    <div class="modal-error" id="modalError">Please enter your name to continue.</div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/elo.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

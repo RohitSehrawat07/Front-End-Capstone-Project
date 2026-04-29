@@ -29,6 +29,40 @@
   --tier-diamond: #a855f7;   /* Diamond/purple */
 }
 
+.light-theme {
+  --bg: #f8fafc;
+  --bg2: #e2e8f0;
+  --surface: #ffffff;
+  --surface2: #f3f4f6;
+  --border: #d1d5db;
+  --green: #16a34a;
+  --green2: #22c55e;
+  --green-glow: rgba(16,163,56,0.14);
+  --gold: #d97706;
+  --red: #b91c1c;
+  --blue: #0ea5f5;
+  --text: #111827;
+  --muted: #6b7280;
+  --cyan: #0891b2;
+}
+
+.dark-theme {
+  --bg: #262421;
+  --bg2: #1e1c1a;
+  --surface: #312e2b;
+  --surface2: #3d3a37;
+  --border: #3d3a37;
+  --green: #81b64c;
+  --green2: #6ea03e;
+  --green-glow: rgba(129,182,76,0.15);
+  --gold: #f6f669;
+  --red: #e44d4d;
+  --blue: #4a9fd4;
+  --text: #e8e6e3;
+  --muted: #999693;
+  --cyan: #62b0e8;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -201,6 +235,26 @@ body {
    ============================================= */
 button {
   pointer-events: auto;
+}
+
+.theme-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.theme-circle:hover {
+  transform: scale(1.05);
+  background: var(--surface2);
 }
 
 .btn-primary {
@@ -1179,6 +1233,42 @@ a:hover {
 .badge-grey {
   background: var(--surface2);
   color: var(--muted);
+}
+
+.leaderboard-list,
+#lbMini,
+#predMini {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.leaderboard-row,
+.prediction-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.leaderboard-row.highlight {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.leaderboard-name,
+.prediction-name {
+  font-weight: 700;
+}
+
+.leaderboard-elo,
+.prediction-elo,
+.leaderboard-tier,
+.prediction-label {
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 /* =============================================

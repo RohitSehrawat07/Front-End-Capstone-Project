@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRank — Daily Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<nav class="topnav">
+  <a href="dashboard.html" class="logo">Edu<span>Rank</span></a>
+  <div class="nav-right">
+    <a href="dashboard.html" class="nav-link">← Dashboard</a>
+    <button class="btn-primary" onclick="logout()">Logout</button>
+  </div>
+</nav>
+<main class="main">
+  <div class="section">
+    <h1>Daily Challenge</h1>
+    <div id="dailyStatus" class="alert info">Loading challenge…</div>
+    <div id="dailyQuestion" class="question-card"></div>
+    <div id="dailyFeedback" class="alert"></div>
+  </div>
+</main>
+<script src="js/storage.js"></script>
+<script src="js/daily.js"></script>
+</body>
+</html>
